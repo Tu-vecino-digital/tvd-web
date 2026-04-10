@@ -1,4 +1,45 @@
 <button
   class="fixed bottom-5 right-5 bg-[#195fa5] font-bold p-2 rounded-lg hover:bg-[#134e89] cursor-pointer transition"
-  >Save to file</button
+  id="save-to-file-btn">Guardar</button
 >
+<script>
+  const changes: Record<string, string> = {};
+  const saveButton = document.querySelector("#save-to-file-btn") as
+    | HTMLButtonElement
+    | undefined;
+
+  saveButton?.addEventListener("click", () => {
+    saveButton.textContent = "Guardando...";
+    fetch("/api/save", {
+      method: "POST",
+      body: JSON.stringify(changes),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed uploading to file");
+        saveButton.textContent = "¡Guardado!";
+        saveButton.style.background = "#22c55e";
+      })
+      .catch(() => {
+        saveButton.textContent = "Ocurrió un error al guardar";
+        saveButton.style.background = "#ef4444";
+      })
+      .finally(() => {
+        setTimeout(() => {
+          saveButton.textContent = "Guardar";
+          saveButton.style.background = "#195fa5";
+        }, 3000);
+      });
+  });
+
+  document.querySelectorAll("[contenteditable]").forEach((element) => {
+    element.addEventListener("input", async () => {
+      if (!(element instanceof HTMLElement)) return;
+
+      const key = element.dataset.key;
+      if (key === undefined) return;
+      const value = element.innerText;
+
+      changes[key] = value;
+    });
+  });
+</script>
