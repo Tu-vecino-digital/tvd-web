@@ -2,6 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { APIContext } from "astro";
 
+export const prerender = false;
+
 export async function POST({ request }: APIContext): Promise<Response> {
 	if (!import.meta.env.DEV) return new Response("Not allowed", { status: 403 });
 	const filePath = path.join("src", "content", "home.json");
