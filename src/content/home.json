@@ -1,5 +1,7 @@
 {
-  "title": "Título de ejemplo",
-  "subtitle": "Subtítulo de ejemplo",
-  "items": ["A", "B", "C"]
+  "title": "Tu Vecino Digital UY",
+  "subtitle": "Como un vecino, pero para ayudarte con la compu, el celu y el wifi",
+  "highlighted": "Servicio en Montevideo",
+  "items": ["Consulta gratuita", "Compu y celu", "Wifi y configuración", "Remoto o presencial"],
+  "button": "Escribinos por Whatsapp"
 }
