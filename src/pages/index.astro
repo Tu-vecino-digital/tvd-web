@@ -2,8 +2,11 @@
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import Home from "../components/Home.astro";
+import SaveFileButton from "../components/SaveFileButton.astro";
+const isDev = import.meta.env.DEV;
 ---
 
 <Layout>
 	<Home />
+	{isDev && <SaveFileButton />}
 </Layout>

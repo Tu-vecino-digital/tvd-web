@@ -9,21 +9,30 @@ const isDev = import.meta.env.DEV;
   <div class="flex gap-5 flex-col flex-1">
     <p
       class="bg-[#3e7bb5] rounded-xl p-2 font-bold text-[#acd2fa] w-fit text-sm"
+      contenteditable={isDev}
+      data-key="highlighted"
     >
       {data.highlighted}
     </p>
-    <h1 class="text-3xl font-bold">{data.title}</h1>
-    <h2 class="text-lg opacity-50">{data.subtitle}</h2>
+    <h1 class="text-3xl font-bold" contenteditable={isDev} data-key="title">
+      {data.title}
+    </h1>
+    <h2 class="text-lg opacity-50" contenteditable={isDev} data-key="subtitle">
+      {data.subtitle}
+    </h2>
     <button
       class="bg-white rounded-sm text-[#195fa5] font-bold p-2 w-fit cursor-pointer"
-      >{data.button}</button
+      contenteditable={isDev}
+      data-key="button">{data.button}</button
     >
   </div>
   <div class="flex gap-5 flex-col">
     {
-      data.items.map((item) => (
+      data.items.map((item, i) => (
         <div class="p-4 bg-[#3370ae] border border-[#4d88c4] rounded-2xl">
-          <p>{item}</p>
+          <p contenteditable={isDev} data-key={`items-${i}`}>
+            {item}
+          </p>
         </div>
       ))
     }
