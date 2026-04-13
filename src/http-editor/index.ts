@@ -6,7 +6,6 @@ import Elysia, { status } from "elysia";
 export const elysia = new Elysia({ prefix: "api" })
 	.use(cors())
 	.post("/save", async ({ body }) => {
-		if (!import.meta.env.DEV) return status("Forbidden");
 		if (typeof body !== "object" || body === null) return status("Bad Request");
 		const filePath = path.join("src", "content", "home.json");
 		const file = await fs.readFile(filePath, "utf-8");
